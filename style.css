@@ -4,6 +4,11 @@
   padding: 0;
 }
 
+html {
+  scroll-padding-top: 60px; 
+  scroll-behavior: smooth;
+}
+
 body {
       margin: 0;
       font-family: Arial, sans-serif;
@@ -786,9 +791,6 @@ img {
 }
 
 @media (max-width: 900px) {
-  .hero{
-    height: fit-content;
-  }
   h1, #hero-text {
     font-size: 2rem;
   }
