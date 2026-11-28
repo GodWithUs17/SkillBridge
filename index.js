@@ -3,32 +3,40 @@
   const nav = document.querySelector('nav');
   const navLinks = document.querySelectorAll('nav a');
 
-  hamburger.onclick = function() {
-    nav.classList.toggle('active');
+  function closeMenu() {
+    nav.classList.remove('active');
+    hamburger.setAttribute('aria-expanded', 'false');
+    hamburger.setAttribute('aria-label', 'Open navigation');
   }
 
-  navLinks.forEach(link => {
-    link.addEventListener('click', function() {
-      nav.classList.remove('active');
-    });
+  hamburger.addEventListener('click', function () {
+    const isOpen = nav.classList.toggle('active');
+    hamburger.setAttribute('aria-expanded', String(isOpen));
+    hamburger.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
   });
-  
 
+  navLinks.forEach(link => {
+    link.addEventListener('click', closeMenu);
+  });
 
-   function saveEmail() {
-      const email = document.getElementById('emailInput').value;
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') closeMenu();
+  });
 
-      // Simple email validation
-      if (!email || !email.includes('@')) {
-        alert('Please enter a valid email address.');
-        return;
-      }
+  const subscribeForm = document.getElementById('subscribeForm');
+  subscribeForm.addEventListener('submit', function (event) {
+    event.preventDefault();
+    const emailInput = document.getElementById('emailInput');
 
-      // Save to localStorage
-      localStorage.setItem('subscriberEmail', email);
-      alert('Thank you for subscribing!');
-      document.getElementById('emailInput').value = ''; // Clear the input field
+    if (!emailInput.checkValidity()) {
+      emailInput.reportValidity();
+      return;
     }
+
+    localStorage.setItem('subscriberEmail', emailInput.value.trim());
+    emailInput.value = '';
+    alert('Thank you for subscribing!');
+  });
 
 
     
